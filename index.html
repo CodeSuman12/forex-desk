@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Currency Bias Dashboard: AUD, NZD, JPY, USD</title>
+<style>
+:root{--bg:#f4f5f2;--card:#fff;--ink:#17212b;--mute:#5f6b78;--line:#d9dcd6;--navy:#1d3a5c;--buy:#18814a;--sell:#bf3a30;--mix:#a8741a;--tint:#eceee9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151b;--card:#18202a;--ink:#e6eaee;--mute:#95a1ae;--line:#2a3441;--navy:#8db6e3;--buy:#4cc27f;--sell:#f06b61;--mix:#e0a94a;--tint:#1f2833}}
+:root[data-theme="dark"]{--bg:#10151b;--card:#18202a;--ink:#e6eaee;--mute:#95a1ae;--line:#2a3441;--navy:#8db6e3;--buy:#4cc27f;--sell:#f06b61;--mix:#e0a94a;--tint:#1f2833}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+h1{font:700 26px/1.2 Georgia,serif;margin:4px 0}
+h2{font:700 18px/1.2 Georgia,serif;margin:22px 0 8px}
+.sub{color:var(--mute);margin:0 0 14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.inputs b{display:block;margin-bottom:2px}
+.help{color:var(--mute);font-size:13px;margin:0 0 8px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+button{font:inherit;font-size:14px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:6px;padding:9px 4px;cursor:pointer}
+button:hover{background:var(--tint)}
+button.on{background:var(--navy);border-color:var(--navy);color:var(--bg);font-weight:600}
+button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.banner{margin:14px 0;border-left:6px solid var(--navy)}
+.banner .big{font:700 22px Georgia,serif}
+.banner p{margin:4px 0 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cur{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--mix);border-radius:10px;padding:12px}
+.cur.Buy{border-top-color:var(--buy)}.cur.Sell{border-top-color:var(--sell)}.cur.Mixed{border-top-color:var(--mix)}
+.ch{display:flex;justify-content:space-between;align-items:baseline}
+.code{font:700 22px Georgia,serif}
+.name{color:var(--mute);font-size:13px}
+.sig{font-weight:700;font-size:14px;padding:3px 10px;border-radius:12px;color:#fff;background:var(--mix);white-space:nowrap}
+.sig.Buy{background:var(--buy)}.sig.Sell{background:var(--sell)}.sig.Mixed{background:var(--mix)}
+.why{margin:8px 0;font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:12.5px;border:1px solid var(--line);border-radius:5px;padding:2px 7px;background:var(--tint)}
+.tag.Buy{border-color:var(--buy);color:var(--buy)}.tag.Sell{border-color:var(--sell);color:var(--sell)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--tint)}
+tr.act td{background:var(--tint);font-weight:600}
+td.Buy{color:var(--buy);font-weight:700}td.Sell{color:var(--sell);font-weight:700}td.Mixed{color:var(--mix);font-weight:700}
+.inf{color:var(--mute);font-size:12px;font-weight:400}
+ol{padding-left:20px;margin:6px 0}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}.links a{border:1px solid var(--navy);color:var(--navy);text-decoration:none;font-weight:600;font-size:14px;padding:6px 12px;border-radius:16px}.links a:hover{background:var(--tint)}.links a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.foot{color:var(--mute);font-size:13px;margin-top:18px}
+@media (max-width:560px){.inputs,.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p style="margin:0"><a href="index.html" style="color:var(--navy)">&larr; Back to Forex Desk Plan</a></p>
+<div class="links"><a href="https://www.forexfactory.com/" target="_blank" rel="noopener noreferrer">Forex Factory</a><a href="https://tradingeconomics.com/" target="_blank" rel="noopener noreferrer">Trading Economics</a></div>
+<h1>Currency Bias Dashboard</h1>
+<p class="sub">Pick the market mood and the US yield direction. The dashboard shows the buy/sell bias for AUD, NZD, JPY and USD.</p>
+
+<div class="panel inputs">
+  <div><b>1. Stocks and VIX</b>
+    <p class="help">Risk-on: S&amp;P and Nasdaq up, VIX low or falling (about 16 or lower). Risk-off: stocks down, VIX spiking (about 25 or higher).</p>
+    <div class="opts" id="g-mood"></div></div>
+  <div><b>2. US yields</b>
+    <p class="help">Compare the US 10-year yield with last week’s close or its 20-day average.</p>
+    <div class="opts" id="g-yield"></div></div>
+</div>
+
+<div class="panel banner" id="banner" aria-live="polite"></div>
+
+<h2>Bias by currency</h2>
+<div class="grid" id="cards"></div>
+
+<h2>Pairs</h2>
+<div class="scroll"><table><thead><tr><th>Pair</th><th>Action</th><th>Note</th></tr></thead><tbody id="pairs"></tbody></table></div>
+
+<h2>All four scenarios</h2>
+<div class="scroll"><table><thead><tr><th>Scenario</th><th>Stocks / VIX</th><th>US yields</th><th>AUD/JPY</th><th>NZD/JPY</th><th>AUD/USD</th><th>NZD/USD</th><th>USD/JPY</th></tr></thead><tbody id="matrix"></tbody></table></div>
+
+<h2>Notes: VIX levels</h2>
+<div class="scroll"><table>
+<thead><tr><th>VIX</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Below 15</td><td>Calm, complacent market (risk-on)</td></tr>
+<tr><td>15 to 20</td><td>Normal conditions</td></tr>
+<tr><td>20 to 30</td><td>Nervous, uncertainty rising</td></tr>
+<tr><td>Above 30</td><td>Fear or stress (risk-off)</td></tr>
+<tr><td>Above 40</td><td>Panic, as in 2008 and March 2020</td></tr>
+</tbody></table></div>
+<h2>Notes: DXY (US Dollar Index)</h2>
+<p>DXY is the US Dollar Index: the dollar’s value against six currencies (EUR about 57.6%, JPY 13.6%, GBP 11.9%, CAD 9.1%, SEK 4.2%, CHF 3.6%). AUD and NZD are not in the basket, so use it as a filter, not a signal.</p>
+<div class="scroll"><table>
+<thead><tr><th>DXY</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Rising</td><td>USD strengthening. Pressure on EUR, GBP, AUD, NZD and gold</td></tr>
+<tr><td>Falling</td><td>USD weakening. Supports EUR, GBP, AUD, NZD and gold</td></tr>
+<tr><td>Rising while stocks fall</td><td>Risk-off, haven demand for USD</td></tr>
+<tr><td>Falling or flat while stocks rise</td><td>Risk-on</td></tr>
+</tbody></table></div>
+<p>If a pair moves against DXY (for example AUD/USD rising while DXY also rises), the move may be driven by AUD-specific news, so be careful. TradingView symbol: TVC:DXY.</p>
+<h2>Before you click buy or sell</h2>
+<div class="panel"><ol>
+<li>Price is on the right side of VWAP and the 9 EMA slopes the same way as the bias.</li>
+<li>No high-impact news within 30 minutes (Fed, RBA, RBNZ, BoJ, CPI, jobs).</li>
+<li>Stop loss set, reward to risk at least 1:2, risk 1% or less.</li>
+<li>Do not stack the same bet: long AUD/JPY and long NZD/JPY are nearly one trade.</li>
+</ol></div>
+<p class="foot">Pairs marked “not in table” are inferred from the same logic and are not part of your original rules. Educational use only, not financial advice. A bias is a filter, not an entry signal. Correlations break around big news and central bank surprises.</p>
+</div>
+
+<script>
+(function(){
+var MOOD=[["Risk-on","on"],["Risk-off","off"],["Unclear",null]];
+var YLD=[["Rising","up"],["Falling","down"],["Flat / unclear",null]];
+var mood=null,yld=null;
+var SC={
+A:{t:"Scenario A: Risk-on, yields falling",m:"on",y:"down",
+ note:"Investors buy risk and the dollar loses its yield support. AUD and NZD lead, JPY and USD lag.",
+ cur:{AUD:["Buy","Risk appetite is high and falling US yields weaken the dollar, so AUD gains against JPY and USD."],
+  NZD:["Buy","Same logic as AUD, but moves are larger and liquidity is thinner."],
+  JPY:["Sell","Cheap yen is borrowed to buy risk, so JPY weakens against AUD and NZD."],
+  USD:["Sell","Falling yields remove support and there is no haven demand."]},
+ pr:{"AUD/JPY":["Buy"],"NZD/JPY":["Buy"],"AUD/USD":["Buy"],"NZD/USD":["Buy"],"USD/JPY":["Mixed",1]}},
+B:{t:"Scenario B: Risk-off, yields falling",m:"off",y:"down",
+ note:"Fear and falling yields favor the yen. Risk currencies are sold.",
+ cur:{AUD:["Sell","Fear hits risk currencies and falling yields do not rescue them."],
+  NZD:["Sell","The most sensitive to risk-off, with thin liquidity that exaggerates moves."],
+  JPY:["Buy","Haven demand, carry trades unwinding and a narrower US-Japan yield gap all help."],
+  USD:["Mixed","Haven demand supports it against AUD and NZD, but falling yields weigh on it against JPY."]},
+ pr:{"AUD/JPY":["Sell"],"NZD/JPY":["Sell"],"AUD/USD":["Mixed",1],"NZD/USD":["Mixed",1],"USD/JPY":["Sell"]}},
+C:{t:"Scenario C: Risk-off, yields rising",m:"off",y:"up",
+ note:"The dollar is the winner: rising yields and haven demand both support it.",
+ cur:{AUD:["Sell","Risk-off plus a stronger dollar is a double hit."],
+  NZD:["Sell","Same double hit as AUD, and usually bigger."],
+  JPY:["Mixed","Haven demand pulls one way, a wider US-Japan yield gap pulls the other."],
+  USD:["Buy","Rising yields and haven demand both support it, clearest against AUD and NZD."]},
+ pr:{"AUD/JPY":["Mixed",1],"NZD/JPY":["Mixed",1],"AUD/USD":["Sell"],"NZD/USD":["Sell"],"USD/JPY":["Mixed"]}},
+D:{t:"Scenario D: Risk-on, yields rising",m:"on",y:"up",
+ note:"The yen is the funding currency and the yield gap widens. Trade against JPY, not against USD.",
+ cur:{AUD:["Buy","Risk appetite and a wider gap favor it against JPY. Against USD, rising yields offset the mood."],
+  NZD:["Buy","Same as AUD against JPY, with more volatility. Mixed against USD."],
+  JPY:["Sell","Carry trades are on and a wider yield gap weakens it."],
+  USD:["Buy","Rising yields lift it, clearest against JPY. Mixed against AUD and NZD."]},
+ pr:{"AUD/JPY":["Buy"],"NZD/JPY":["Buy",1],"AUD/USD":["Mixed"],"NZD/USD":["Mixed"],"USD/JPY":["Buy"]}}
+};
+var NAMES={AUD:"Australian dollar",NZD:"New Zealand dollar",JPY:"Japanese yen",USD:"US dollar"};
+var ORDER=["AUD/JPY","NZD/JPY","AUD/USD","NZD/USD","USD/JPY"];
+
+function btns(id,list,get,set){
+  var h="";
+  list.forEach(function(o,i){h+='<button data-i="'+i+'" class="'+(get()===o[1]?"on":"")+'">'+o[0]+'</button>';});
+  var el=document.getElementById(id);el.innerHTML=h;
+  el.onclick=function(e){var b=e.target.closest("button");if(!b)return;set(list[+b.dataset.i][1]);render();};
+}
+function key(){
+  for(var k in SC){if(SC[k].m===mood&&SC[k].y===yld)return k;}
+  return null;
+}
+function render(){
+  btns("g-mood",MOOD,function(){return mood;},function(v){mood=v;});
+  btns("g-yield",YLD,function(){return yld;},function(v){yld=v;});
+  var k=key(),s=k?SC[k]:null,ban=document.getElementById("banner");
+  ban.innerHTML=s?'<div class="big">'+s.t+'</div><p>'+s.note+'</p>':
+    '<div class="big">No clear scenario</div><p>Choose both inputs. If stocks, VIX or yields are unclear, stay out or reduce size until they agree.</p>';
+  var c="";
+  ["AUD","NZD","JPY","USD"].forEach(function(cu){
+    var d=s?s.cur[cu]:["Mixed","Waiting for a clear scenario."],tags="";
+    if(s){ORDER.forEach(function(p){
+      if(p.indexOf(cu)<0)return;var a=s.pr[p][0];
+      tags+='<span class="tag '+a+'">'+(a==="Mixed"?"Mixed ":a+" ")+p+'</span>';});}
+    c+='<div class="cur '+d[0]+'"><div class="ch"><div><span class="code">'+cu+'</span> <span class="name">'+NAMES[cu]+'</span></div><span class="sig '+d[0]+'">'+d[0].toUpperCase()+'</span></div><p class="why">'+d[1]+'</p><div class="tags">'+tags+'</div></div>';
+  });
+  document.getElementById("cards").innerHTML=c;
+  var r="";
+  ORDER.forEach(function(p){
+    var a=s?s.pr[p]:["Mixed"],act=a[0]==="Mixed"?"MIXED":a[0].toUpperCase(),n=!s?"Waiting for inputs":(a[1]?'Not in table, inferred':'');
+    r+='<tr><td><b>'+p+'</b></td><td class="'+a[0]+'">'+act+'</td><td class="inf">'+n+'</td></tr>';
+  });
+  document.getElementById("pairs").innerHTML=r;
+  var m="";
+  ["A","B","C","D"].forEach(function(x){
+    var z=SC[x];
+    m+='<tr class="'+(x===k?"act":"")+'"><td>'+x+'. '+z.t.split(": ")[1]+'</td><td>'+(z.m==="on"?"Up / low":"Down / spiking")+'</td><td>'+(z.y==="up"?"Up":"Down")+'</td>';
+    ORDER.forEach(function(p){var a=z.pr[p];m+='<td class="'+a[0]+'">'+a[0]+(a[1]?' <span class="inf">*</span>':'')+'</td>';});
+    m+='</tr>';
+  });
+  document.getElementById("matrix").innerHTML=m;
+}
+render();
+})();
+</script>
+</body>
+</html>
